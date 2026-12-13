@@ -1,8 +1,11 @@
+import os
 from pathlib import Path
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-DB_PATH = Path(__file__).parent / "learning.db"
+DB_PATH = Path(
+    os.getenv("DATA_DIR", str(Path(__file__).parent))
+) / "learning.db"
 
 DATABASE_URL = f"sqlite:///{DB_PATH}"
 
