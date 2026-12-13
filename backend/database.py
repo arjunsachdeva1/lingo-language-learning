@@ -3,9 +3,17 @@ from pathlib import Path
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-DB_PATH = Path(
-    os.getenv("DATA_DIR", str(Path(__file__).parent))
-) / "learning.db"
+DATA_DIR = Path(
+    os.getenv("RAILWAY_VOLUME_MOUNT_PATH")
+    or os.getenv("DATA_DIR")
+    or Path(__file__).resolve().parent
+)
+
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+DB_PATH = DATA_DIR / "learning.db"
+
+print("Database location:", DB_PATH, flush=True)
 
 DATABASE_URL = f"sqlite:///{DB_PATH}"
 
